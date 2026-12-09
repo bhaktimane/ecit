@@ -1,0 +1,19 @@
+const int sensorPin=A0;
+  float temperatureC=0;
+void setup(){
+  Serial.begin(9600);
+  Serial.println("CLEARDATA");
+  Serial.println("LABEL,Time,Temperature(C)");
+}void loop(){
+  int sensorValue=analogRead(sensorPin);
+  //Convert to voltage
+  float voltage=sensorValue*(5.0/1023.0);
+  //Convert voltage to temperature
+  temperatureC=voltage/0.01;
+  //Send data to PLX-DAQ or serial monitor
+  Serial.print("DATA,TIME,");
+  Serial.println(temaperatureC);
+  delay(1000);
+}
+                             
+
